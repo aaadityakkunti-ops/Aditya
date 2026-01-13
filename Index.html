@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For My Sweety ♡</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom, #ff9a9e 0%, #fad0c4 99%, #fad0c4 100%);
+    }
+
+    .container {
+      position: relative;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      text-shadow: 0 0 10px rgba(0,0,0,0.6);
+    }
+
+    .input-box {
+      background: rgba(255,255,255,0.25);
+      backdrop-filter: blur(8px);
+      border: 2px solid rgba(255,255,255,0.4);
+      border-radius: 25px;
+      padding: 18px 35px;
+      font-size: 1.3rem;
+      width: 320px;
+      max-width: 85%;
+      margin-bottom: 40px;
+      outline: none;
+      color: #fff;
+      transition: all 0.3s;
+    }
+
+    .input-box::placeholder {
+      color: rgba(255,255,255,0.75);
+    }
+
+    .input-box:focus {
+      width: 360px;
+      box-shadow: 0 0 30px rgba(255,105,180,0.7);
+      border-color: #ff69b4;
+    }
+
+    .love-message {
+      font-size: 3.8rem;
+      font-weight: bold;
+      opacity: 0;
+      transform: scale(0.7);
+      transition: all 1.2s ease;
+      margin: 0;
+      line-height: 1.1;
+      letter-spacing: 2px;
+      color: #fff;
+      text-shadow: 0 0 20px #ff1493, 0 0 40px #ff1493;
+    }
+
+    .love-message.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .small-heart {
+      font-size: 1.8rem;
+      margin: 0 12px;
+      animation: beat 1.4s infinite;
+    }
+
+    .flowers {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 3rem;
+      user-select: none;
+      pointer-events: none;
+      animation: float 18s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      0%   { transform: translateY(110vh) rotate(0deg); }
+      100% { transform: translateY(-15vh) rotate(720deg); }
+    }
+
+    @keyframes beat {
+      0%, 100% { transform: scale(1); }
+      50%      { transform: scale(1.25); }
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+
+<div class="flowers" id="flowers"></div>
+
+<div class="container">
+  <input 
+    type="text" 
+    class="input-box" 
+    placeholder="Type something special..." 
+    id="secretInput"
+    autocomplete="off"
+    spellcheck="false"
+  />
+  
+  <h1 class="love-message hidden" id="loveText">
+    <span class="small-heart">💗</span>
+    I LOVE YOU
+    <br>
+    SWEETY
+    <span class="small-heart">💗</span>
+  </h1>
+</div>
+
+<script>
+const SECRET = "123123";
+const input = document.getElementById("secretInput");
+const message = document.getElementById("loveText");
+const flowersContainer = document.getElementById("flowers");
+
+const flowers = ["🌸","🌺","🌹","💐","🌷","💮","🏵️","🌻","🍀","💝"];
+
+function createFlower() {
+  const flower = document.createElement("div");
+  flower.className = "flower";
+  flower.textContent = flowers[Math.floor(Math.random() * flowers.length)];
+  
+  const size = Math.random() * 1.2 + 0.8;
+  flower.style.fontSize = size + "rem";
+  
+  flower.style.left = Math.random() * 100 + "vw";
+  flower.style.animationDuration = (Math.random() * 12 + 12) + "s";
+  flower.style.animationDelay = Math.random() * 5 + "s";
+  
+  flowersContainer.appendChild(flower);
+  
+  setTimeout(() => flower.remove(), 20000);
+}
+
+function startFlowers() {
+  if (flowersContainer.children.length > 40) return;
+  createFlower();
+  setTimeout(startFlowers, 400);
+}
+
+// Main logic
+input.addEventListener("input", function(e) {
+  const value = this.value.trim().toLowerCase().replace(/\s+/g, '');
+  
+  if (value === SECRET) {
+    message.classList.remove("hidden");
+    message.classList.add("show");
+    input.classList.add("hidden");
+    startFlowers();
+    startFlowers(); // double speed at beginning :)
+    
+    // Optional: auto clear after showing
+    setTimeout(() => {
+      input.value = "";
+    }, 800);
+  }
+});
+
+// You can press Enter too
+input.addEventListener("keypress", function(e) {
+  if (e.key === "Enter") {
+    e.preventDefault();
+  }
+});
+</script>
+</body>
+</html>
